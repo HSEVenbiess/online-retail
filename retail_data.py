@@ -24,16 +24,20 @@ def load_transactions(path):
     return frame
 
 
+def sales_flags(frame):
+    required = ["InvoiceNo", "InvoiceDate", "Quantity"]
+    incomplete = frame[required].isna().any(axis=1)
+    canceled = frame["InvoiceNo"].str.upper().str.startswith("C", na=False)
+    nonpositive = frame["Quantity"].le(0)
+    return incomplete, canceled | nonpositive
+
+
 def extract_daily_sales(frame, stock_code):
     item = frame.loc[frame["StockCode"].eq(stock_code)].copy()
     if item.empty:
         raise ValueError(f"Товар {stock_code} отсутствует в датасете")
-    required = ["InvoiceNo", "InvoiceDate", "Quantity"]
-    incomplete = item[required].isna().any(axis=1)
-    canceled = item["InvoiceNo"].str.upper().str.startswith("C", na=False)
-    nonpositive = item["Quantity"].le(0)
-    eligible = ~incomplete & ~canceled & ~nonpositive
-    sales = item.loc[eligible]
+    incomplete, excluded = sales_flags(item)
+    sales = item.loc[~incomplete & ~excluded]
     if sales.empty:
         raise ValueError(f"Для товара {stock_code} нет валидных продаж")
 
@@ -48,7 +52,7 @@ def extract_daily_sales(frame, stock_code):
         "Строки товара": len(item),
         "Строки без даты, количества или номера счёта": incomplete.sum(),
         "Отмены или неположительное количество среди полных строк":
-            (~incomplete & (canceled | nonpositive)).sum(),
+            (~incomplete & excluded).sum(),
         "Учтённые строки продаж": len(sales),
         "Полные дубликаты среди учтённых строк": sales.duplicated().sum(),
     })

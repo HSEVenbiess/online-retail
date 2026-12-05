@@ -12,10 +12,14 @@
 
 В [ноутбуке](forecasting.ipynb) сравнил наивный прогноз, Холта, Ridge и бустинг. По MAE на днях выиграл Ridge на всех горизонтах. На неделях лучше Холт на 1 и 4 шага и Ridge на 8. На месяцах выиграло последнее значение, но там всего три даты для сравнения.
 
+## ДЗ 3 · Иерархия
+
+В [ноутбуке](hierarchy.ipynb) взял четыре товара одной линейки, разделил продажи на Великобританию и остальные страны и сделал прогнозы по дням на неделю вперёд. После согласования суммы сошлись, WAPE по общему объёму и рынкам снизилась у обеих моделей, а на уровне товаров немного выросла
+
 ## Запуск
 ```bash
 python -m pip install -r requirements.txt
 python -m jupyterlab
 ```
 
-Откройте [analysis.ipynb](analysis.ipynb) для ДЗ 1 или [forecasting.ipynb](forecasting.ipynb) для ДЗ 2 и запустите все ячейки. Ноутбук должен сам скачать [Online Retail (UCI)](https://doi.org/10.24432/C5BW33). Если загрузка не сработает, то нужно положить `Online Retail.xlsx` в папку `data/`
+Откройте [analysis.ipynb](analysis.ipynb) для ДЗ 1, [forecasting.ipynb](forecasting.ipynb) для ДЗ 2 или [hierarchy.ipynb](hierarchy.ipynb) для ДЗ 3 и запустите все ячейки. Ноутбук должен сам скачать [Online Retail (UCI)](https://doi.org/10.24432/C5BW33). Если загрузка не сработает, то нужно положить `Online Retail.xlsx` в папку `data/`
