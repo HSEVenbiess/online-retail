@@ -1,4 +1,4 @@
-# Продажи товара 22554
+# Продажи в Online Retail
 
 ## ДЗ 1 · Анализ
 
@@ -16,10 +16,18 @@
 
 В [ноутбуке](hierarchy.ipynb) взял четыре товара одной линейки, разделил продажи на Великобританию и остальные страны и сделал прогнозы по дням на неделю вперёд. После согласования суммы сошлись, WAPE по общему объёму и рынкам снизилась у обеих моделей, а на уровне товаров немного выросла
 
+## ДЗ 4 · Вероятностный прогноз
+
+В [ноутбуке](probabilistic.ipynb) сравнил одну MLP для 3 172 товаров с прогнозом по прошлой неделе на четырёх отрезках по 14 дней. Сеть снизила MAE с 8,23 до 5,73 штуки, но на редких товарах её интервал покрыл только 57% дней с продажами
+
+Параметры лежат в [конфиге](probabilistic_config.json), а [таблица прогнозов](results/demand_14d.csv.gz) содержит фактические продажи и квантили обеих моделей по товарам и датам
+
 ## Запуск
 ```bash
 python -m pip install -r requirements.txt
 python -m jupyterlab
 ```
 
-Откройте [analysis.ipynb](analysis.ipynb) для ДЗ 1, [forecasting.ipynb](forecasting.ipynb) для ДЗ 2 или [hierarchy.ipynb](hierarchy.ipynb) для ДЗ 3 и запустите все ячейки. Ноутбук должен сам скачать [Online Retail (UCI)](https://doi.org/10.24432/C5BW33). Если загрузка не сработает, то нужно положить `Online Retail.xlsx` в папку `data/`
+Из корня репозитория откройте нужный ноутбук и запустите все ячейки по порядку. Для ДЗ 1 это [analysis.ipynb](analysis.ipynb), для ДЗ 2 [forecasting.ipynb](forecasting.ipynb), для ДЗ 3 [hierarchy.ipynb](hierarchy.ipynb), для ДЗ 4 [probabilistic.ipynb](probabilistic.ipynb)
+
+При первом запуске ноутбук скачает [Online Retail (UCI)](https://doi.org/10.24432/C5BW33), при необходимости можно положить `Online Retail.xlsx` в папку `data/` вручную

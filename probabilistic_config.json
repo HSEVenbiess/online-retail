@@ -1,0 +1,15 @@
+{
+  "train_end": "2011-09-15",
+  "validation_windows": 2,
+  "test_windows": 4,
+  "context": 56,
+  "horizon": 14,
+  "min_active_days": 5,
+  "activity_cutoffs": [0.1, 0.4],
+  "residual_days": 112,
+  "hidden": [64, 32],
+  "batch_size": 512,
+  "epochs": 20,
+  "learning_rate": 0.002,
+  "seed": 42
+}
