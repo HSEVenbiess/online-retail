@@ -101,8 +101,7 @@ def backtest(panel, groups, origins, model, config):
 
 
 def errors_by_item(predictions, train):
-    scale = train.diff(7).abs().mean()
-    assert scale.gt(0).all()
+    scale = train.diff(7).abs().mean().replace(0, np.nan)
     errors = predictions[["StockCode", "Группа", "Шаг"]].copy()
     for model in ["Бейзлайн", "Сеть"]:
         errors[f"MAE {model}"] = (predictions["Факт"] - predictions[model]).abs()

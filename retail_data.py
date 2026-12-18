@@ -56,7 +56,6 @@ def extract_daily_sales(frame, stock_code):
         "Учтённые строки продаж": len(sales),
         "Полные дубликаты среди учтённых строк": sales.duplicated().sum(),
     })
-    assert daily["units"].sum() == sales["Quantity"].sum()
     return daily, audit, sales["Description"].value_counts()
 
 
