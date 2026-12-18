@@ -22,12 +22,20 @@
 
 Параметры лежат в [конфиге](probabilistic_config.json), а [таблица прогнозов](results/demand_14d.csv.gz) содержит фактические продажи и квантили обеих моделей по товарам и датам
 
+## ДЗ 5 · Из чего складывается прогноз
+
+В [ноутбуке](components.ipynb) разложил прогноз на уровень продаж и поправку на день недели. На тех же товарах и датах, что в ДЗ 4, MAE у сети получилась 5,74 штуки против 8,23 у бейзлайна
+
+Интереснее всего оказалось убрать поправку и посмотреть на ошибку по дням. По субботам с поправкой MAE падает с 3,16 до 0,08 штуки, а в остальные дни выигрыш в среднем всего 0,06
+
 ## Запуск
 ```bash
 python -m pip install -r requirements.txt
 python -m jupyterlab
 ```
 
-Из корня репозитория откройте нужный ноутбук и запустите все ячейки по порядку. Для ДЗ 1 это [analysis.ipynb](analysis.ipynb), для ДЗ 2 [forecasting.ipynb](forecasting.ipynb), для ДЗ 3 [hierarchy.ipynb](hierarchy.ipynb), для ДЗ 4 [probabilistic.ipynb](probabilistic.ipynb)
+Из корня репозитория откройте нужный ноутбук и запустите все ячейки по порядку. Для ДЗ 1 это [analysis.ipynb](analysis.ipynb), для ДЗ 2 [forecasting.ipynb](forecasting.ipynb), для ДЗ 3 [hierarchy.ipynb](hierarchy.ipynb), для ДЗ 4 [probabilistic.ipynb](probabilistic.ipynb), для ДЗ 5 [components.ipynb](components.ipynb)
+
+ДЗ 5 можно запускать отдельно, прогнозы ДЗ 4 для сверки уже лежат в репозитории. Вклады по всем товарам сохраняются в `data/component_forecasts.csv.gz`
 
 При первом запуске ноутбук скачает [Online Retail (UCI)](https://doi.org/10.24432/C5BW33), при необходимости можно положить `Online Retail.xlsx` в папку `data/` вручную
